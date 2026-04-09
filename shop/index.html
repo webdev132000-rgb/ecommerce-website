@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="resources/img/favicon.ico"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="vendors/grid.css" />
+    <link rel="stylesheet" href="vendors/Normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/queries.css" />
+    <title>Online Shopping</title>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <div class="logo">
+        <a href="#">
+          <img src="resources/img/logo1.png" alt="logo" class="logo" />
+          <span>SPORTSHOP</span>
+        </a>
+      </div>
+
+      <!-- Hamburger Icon -->
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Center Menu -->
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Icons -->
+      <div class="icons">
+        <div class="search-wrapper">
+          <input type="text" class="search-input" placeholder="Search..." />
+          <p id="noResults" style="display: none">No products found</p>
+
+          <button id="searchToggle" aria-label="Toggle search">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+        </div>
+
+        <button id="cartIcon" aria-label="View cart">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span class="cart-count">0</span>
+        </button>
+        <!--   <button id="wishList" aria-label="View wishlist">
+          <ion-icon name="heart-outline"></ion-icon>
+        </button> -->
+        <button id="userIcon" aria-label="User account">
+          <ion-icon name="person-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <!-- Wishlist -->
+    <!--  <div class="wish-modal" id="wishModal">
+      <div class="wish-box">
+        <span class="wish-close" id="closeWish">&times;</span>
+      </div>
+    </div> -->
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <h2>
+        <span class="cart-close" id="closeCart">&times;</span>
+      </h2>
+      <ul id="cartItems"></ul>
+      <div class="cart-total"></div>
+
+      <div class="cart-footer">
+        <button id="removeAll" class="btn btn-danger">Remove All</button>
+        <button id="checkout" class="btn btn-success">Checkout</button>
+      </div>
+    </div>
+
+    <!-- LOGIN / REGISTER MODAL -->
+    <div class="auth-modal" id="authModal">
+      <div class="auth-box">
+        <span class="auth-close" id="closeAuth">&times;</span>
+
+        <form class="form-container" id="forgotForm" style="display: none">
+          <h3>Reset Password</h3>
+
+          <div class="form-control">
+            <input
+              type="email"
+              id="forgotEmail"
+              placeholder="Enter your email"
+            />
+            <small></small>
+          </div>
+
+          <button type="submit" class="auth-btn">Send Reset Link</button>
+
+          <div class="auth-links">
+            <a href="#" id="backToLogin">Back to Login</a>
+          </div>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form class="form-container" id="loginForm">
+          <h3>Login</h3>
+
+          <div class="form-control">
+            <input type="email" id="loginEmail" placeholder="Email" />
+            <small></small>
+          </div>
+
+          <div class="form-control">
+            <input type="password" id="loginPassword" placeholder="Password" />
+            <small></small>
+          </div>
+
+          <button type="submit" class="auth-btn">Log In</button>
+
+          <div class="auth-links">
+            <a href="#" id="showForgot">Forgot Password?</a>
+            <a href="#" id="showRegister">Not have account?</a>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form class="form-container" id="registerForm" style="display: none">
+          <h3>Register</h3>
+
+          <div class="form-control">
+            <input type="text" id="fullName" placeholder="Full Name" />
+            <small></small>
+          </div>
+
+          <div class="form-control">
+            <input type="email" id="email" placeholder="Email" />
+            <small></small>
+          </div>
+
+          <div class="form-control">
+            <input type="password" id="password" placeholder="Password" />
+            <small></small>
+          </div>
+
+          <div class="form-control">
+            <input
+              type="password"
+              id="password2"
+              placeholder="Confirm Password"
+            />
+            <small></small>
+          </div>
+
+          <button type="submit" class="auth-btn">Register</button>
+
+          <div class="auth-links">
+            <a href="#" id="showLogin">Already have account?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Start of the Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="js_wp_4">
+          Step Into <br /><span class="orange js_wp_4">Your Best</span>
+        </h1>
+        <p class="js_wp_4">
+          Premium footwear for every step of your journey. From athletic
+          performance to everyday comfort.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary js--scroll-to-box js_wp_4">
+            Shop Now
+          </a>
+          <a href="#" class="btn btn-secondary js_wp_4"> Learn More </a>
+        </div>
+      </div>
+
+      <div class="hero-small-img">
+        <img
+          src="resources/img/poster.jpg"
+          alt="shoe"
+          class="shoe-img"
+          loading="lazy"
+        />
+
+        <div class="badge badge-left js_wp_4">
+          ✔ Free Shipping <br />
+          <span>Orders over $75</span>
+        </div>
+
+        <div class="badge badge-right js_wp_4">
+          ↺ Easy Returns <br />
+          <span>60-day guarantee</span>
+        </div>
+
+        <div class="badge badge-circle js_wp_4">
+          UP TO <br /><strong>40%</strong><br />OFF
+        </div>
+      </div>
+
+      <div class="hero-stats js_wp_4">
+        <div class="hero-line"></div>
+        <div class="stats-text">
+          <span><strong>50K+</strong> Happy Customers</span>
+          <span
+            ><strong>4.9</strong> <i class="fa-solid fa-star"></i> Average
+            Rating</span
+          >
+          <span><strong>300+</strong> Styles Available</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of the Hero section -->
+
+    <!-- Start of the Category section -->
+
+    <section class="category-section js_wp_1">
+      <div class="category-header">
+        <div>
+          <h1>Shop by <span class="orange">Category</span></h1>
+          <p>Find the perfect pair for every occasion</p>
+        </div>
+
+        <a href="#" class="view-all-btn">View All →</a>
+      </div>
+
+      <div class="category-cards">
+        <!-- Card 1 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster18.jpg" alt="img" loading="lazy" />
+            <span class="count">24 Products</span>
+          </div>
+          <h3>RUNNING</h3>
+          <p>High performance shoes</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster17.jpg" alt="img" loading="lazy" />
+            <span class="count">18 Products</span>
+          </div>
+          <h3>CASUAL</h3>
+          <p>Everyday comfort wear</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster16.jpg" alt="img" loading="lazy" />
+            <span class="count">12 Products</span>
+          </div>
+          <h3>SPORT</h3>
+          <p>Built for movement</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster15.jpg" alt="img" loading="lazy" />
+            <span class="count">15 Products</span>
+          </div>
+          <h3>TRAINING</h3>
+          <p>Maximum stability</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster14.jpg" alt="img" loading="lazy" />
+            <span class="count">20 Products</span>
+          </div>
+          <h3>LIFESTYLE</h3>
+          <p>Modern street style</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="category-card">
+          <div class="card-img">
+            <img src="resources/img/poster13.jpg" alt="img" loading="lazy" />
+            <span class="count">10 Products</span>
+          </div>
+          <h3>OUTDOOR</h3>
+          <p>Adventure ready</p>
+          <a href="#" class="shop-btn">Shop Now <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of the Category section -->
+
+    <!-- Start of the FC Section -->
+
+    <section class="fc-section js_wp_2">
+      <div class="fc-heading">
+        <h1>Featured <span class="orange">Collection</span></h1>
+        <p class="js--section-box">
+          Our most popular styles handpicked for you
+        </p>
+      </div>
+
+      <select id="sortProducts">
+        <option value="default">Sort</option>
+        <option value="low">Price Low → High</option>
+        <option value="high">Price High → Low</option>
+      </select>
+
+      <div class="fc-grid">
+        <!-- CARD 1 -->
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster1.jpg"
+          data-name="Air Runner Pro"
+          data-price="129"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster1.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">Bestseller</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$129</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster2.jpg"
+          data-name="Air Runner Pro"
+          data-price="115"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster2.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">-40%</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$115</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster3.jpg"
+          data-name="Air Runner Pro"
+          data-price="185"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster3.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">NEW</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$185</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster4.jpg"
+          data-name="Air Runner Pro"
+          data-price="129"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster4.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">-30%</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$129</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 5 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster5.jpg"
+          data-name="Air Runner Pro"
+          data-price="199"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster5.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">Bestseller</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$199</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 6 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster6.jpg"
+          data-name="Air Runner Pro"
+          data-price="130"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster6.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">NEW</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$130</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 7 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster7.jpg"
+          data-name="Air Runner Pro"
+          data-price="99"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster7.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">-50%</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$99</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+
+        <!-- CARD 8 -->
+
+        <div
+          class="fc-item product-card"
+          data-image="resources/img/poster8.jpg"
+          data-name="Air Runner Pro"
+          data-price="115"
+        >
+          <div class="fc-img-box">
+            <img
+              src="resources/img/poster8.jpg"
+              alt="Air Runner Pro shoe"
+              loading="lazy"
+            />
+            <span class="fc-label">NEW</span>
+
+            <div class="fc-hover">
+              <button class="fc-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <!-- <button class="fc-heart">
+                <i><ion-icon name="heart-outline"></ion-icon></i>
+              </button> -->
+            </div>
+          </div>
+
+          <a href="#" class="fc-title">Air Runner Pro</a>
+
+          <div class="fc-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+
+          <div class="fc-colors">
+            <span class="fc-c-green"></span>
+            <span class="fc-c-red"></span>
+            <span class="fc-c-white"></span>
+            <span class="fc-c-brown"></span>
+          </div>
+
+          <div class="fc-price">$115</div>
+          <div class="fc-info">Sizes 38-45 | Qty 25</div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="fc-divider"></div>
+
+      <!-- Features Section -->
+      <div class="fc-features js_wp_1">
+        <div class="fc-feature-box">
+          <div class="fc-feature-icon">
+            <i><ion-icon name="car-outline"></ion-icon></i>
+          </div>
+          <h3>Free Shipping</h3>
+          <p>
+            Free standard shipping on all orders over $75. Express options
+            available.
+          </p>
+        </div>
+
+        <div class="fc-feature-box">
+          <div class="fc-feature-icon">
+            <i><ion-icon name="repeat-outline"></ion-icon></i>
+          </div>
+          <h3>60-Day Returns</h3>
+          <p>
+            Changed your mind? Return unworn items within 60 days, no questions
+            asked.
+          </p>
+        </div>
+
+        <div class="fc-feature-box">
+          <div class="fc-feature-icon">
+            <i><ion-icon name="construct-outline"></ion-icon></i>
+          </div>
+          <h3>Size Guarantee</h3>
+          <p>
+            Not the right fit? Exchange for a different size at no extra cost.
+          </p>
+        </div>
+
+        <div class="fc-feature-box">
+          <div class="fc-feature-icon">
+            <i><ion-icon name="shield-checkmark-outline"></ion-icon></i>
+          </div>
+          <h3>Secure Checkout</h3>
+          <p>
+            Your payment information is encrypted and secure. Shop with
+            confidence.
+          </p>
+        </div>
+      </div>
+
+      <!-- End of the FC Section -->
+    </section>
+
+    <section class="na-section js_wp_3">
+      <!-- HEADER -->
+      <div class="na-header">
+        <div class="na-header-left">
+          <div class="na-badge">
+            <span class="na-dot"></span>
+            Just Dropped
+          </div>
+
+          <h1>New <span class="orange">Arrivals</span></h1>
+          <p>Fresh styles just landed — be the first to rock them</p>
+        </div>
+
+        <a href="#" class="na-btn"> Shop New Arrivals → </a>
+      </div>
+
+      <!-- CARDS -->
+      <div class="na-grid">
+        <!-- CARD 1 -->
+        <div
+          class="na-card product-card"
+          data-image="resources/img/poster 9.jpg"
+          data-name="Velocity Runner Pro"
+          data-price="179"
+        >
+          <div class="na-img-box">
+            <span class="na-label">NEW</span>
+
+            <img
+              src="resources/img/poster 9.jpg"
+              alt="Velocity Runner Pro shoe"
+              loading="lazy"
+            />
+
+            <div class="na-hover">
+              <button class="na-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <button class="na-heart">♡</button>
+            </div>
+          </div>
+
+          <a href="#" class="na-title">Velocity Runner Pro</a>
+
+          <div class="na-colors">
+            <span class="c-red"></span>
+            <span class="c-black"></span>
+            <span class="c-blue"></span>
+          </div>
+
+          <div class="na-price">$179</div>
+
+          <div class="na-info">12 sizes available</div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div
+          class="na-card product-card"
+          data-image="resources/img/poster 10.jpg"
+          data-name="Streetwise Classic"
+          data-price="129"
+        >
+          <div class="na-img-box">
+            <span class="na-label">NEW</span>
+
+            <img
+              src="resources/img/poster 10.jpg"
+              alt="Streetwise Classic shoe"
+              loading="lazy"
+            />
+
+            <div class="na-hover">
+              <button class="na-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <button class="na-heart">♡</button>
+            </div>
+          </div>
+          <a href="#" class="na-title">Streetwise Classic</a>
+
+          <div class="na-colors">
+            <span class="c-white"></span>
+            <span class="c-brown"></span>
+          </div>
+          <div class="na-price">$129</div>
+
+          <div class="na-info">10 sizes available</div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div
+          class="na-card product-card"
+          data-image="resources/img/poster 11.jpg"
+          data-name="Streetwise Classic"
+          data-price="125"
+        >
+          <div class="na-img-box">
+            <span class="na-label">NEW</span>
+
+            <img
+              src="resources/img/poster 11.jpg"
+              alt="Streetwise Classic shoe"
+              loading="lazy"
+            />
+
+            <div class="na-hover">
+              <button class="na-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <button class="na-heart">♡</button>
+            </div>
+          </div>
+          <a href="#" class="na-title">Streetwise Classic</a>
+
+          <div class="na-colors">
+            <span class="c-white"></span>
+            <span class="c-brown"></span>
+          </div>
+          <div class="na-price">$125</div>
+
+          <div class="na-info">5 sizes available</div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div
+          class="na-card product-card"
+          data-image="resources/img/poster 12.jpg"
+          data-name="Streetwise Classic"
+          data-price="145"
+        >
+          <div class="na-img-box">
+            <span class="na-label">NEW</span>
+
+            <img
+              src="resources/img/poster 12.jpg"
+              alt="Streetwise Classic shoe"
+              loading="lazy"
+            />
+
+            <div class="na-hover">
+              <button class="na-cart add-to-cart">
+                <i><ion-icon name="bag-outline"></ion-icon></i> Add to Cart
+              </button>
+              <button class="na-heart">♡</button>
+            </div>
+          </div>
+
+          <a href="#" class="na-title">Streetwise Classic</a>
+
+          <div class="na-colors">
+            <span class="c-white"></span>
+            <span class="c-brown"></span>
+          </div>
+
+          <div class="na-price">$145</div>
+
+          <div class="na-info">15 sizes available</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="testimonials-heading">
+        <h2 class="js_wp_4">
+          What Our <span class="orange">Customers Say</span>
+        </h2>
+        <p class="js_wp_4">
+          Join thousands of happy customers who have made Stride their go-to
+          footwear brand
+        </p>
+      </div>
+
+      <div class="testimonials-grid js_wp_4">
+        <!-- Card -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+
+          <p class="testimonial-text">
+            "Stride has completely transformed my running experience. The
+            Velocity Runner Pro helped me PR at my last marathon by 8 minutes."
+          </p>
+
+          <div class="testimonial-user-box">
+            <img src="resources/img/avatar1.jpg" alt="user" loading="lazy" />
+            <span>Michael R.</span>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+
+          <p class="testimonial-text">
+            "I wear Stride shoes for all my classes. They are versatile,
+            stylish, and most importantly, my feet never hurt after a long day
+            of training."
+          </p>
+
+          <div class="testimonial-user-box">
+            <img src="resources/img/avatar2.jpg" alt="user" loading="lazy" />
+            <span>Sarah K.</span>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+
+          <p class="testimonial-text">
+            "The quality and attention to detail is unmatched. I have been
+            collecting sneakers for 15 years and Stride has become my go-to
+            brand."
+          </p>
+
+          <div class="testimonial-user-box">
+            <img src="resources/img/avatar3.jpg" alt="user" loading="lazy" />
+            <span>Daniel T.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials-divider"></div>
+
+      <div class="testimonials-stats js_wp_4">
+        <div class="stat-box">
+          <h3>50K+</h3>
+          <p>Happy Customers</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>4.9/5</h3>
+          <p>Average Rating</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>15K+</h3>
+          <p>5-Star Reviews</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>98%</h3>
+          <p>Would Recommend</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section js_wp_1">
+      <div class="cta-content">
+        <h2>Ready to Step Up Your Game?</h2>
+
+        <p>
+          Join the Stride community and get 15% off your first order. Plus,
+          early access to new releases and exclusive member-only deals.
+        </p>
+
+        <!-- Email Form -->
+        <div class="cta-form">
+          <input type="email" placeholder="Enter your email" />
+          <button>Get 20% Off</button>
+        </div>
+
+        <span class="cta-note"> No spam, ever. Unsubscribe anytime. </span>
+
+        <!-- App Download -->
+        <div class="cta-apps">
+          <div class="cta-app-box">
+            <i><ion-icon name="logo-apple"></ion-icon></i>
+            <div>
+              <small>Download on the</small>
+              <strong>App Store</strong>
+            </div>
+          </div>
+
+          <div class="cta-app-box">
+            <i><ion-icon name="logo-google-playstore"></ion-icon></i>
+            <div>
+              <small>Get it on</small>
+              <strong>Google Play</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="club-section">
+      <div class="club-container">
+        <!-- Left Content -->
+        <div class="club-text">
+          <h2>Join the <span class="orange">Stride Club</span></h2>
+          <p>Get 15% off your first order, plus early access to new drops.</p>
+        </div>
+
+        <!-- Right Form -->
+        <div class="club-form">
+          <input type="email" placeholder="Enter your email" />
+          <button>Subscribe</button>
+        </div>
+      </div>
+
+      <div class="club-divider"></div>
+    </section>
+
+    <footer class="footer-v2">
+      <div class="footer-v2-container">
+        <!-- LEFT -->
+        <div class="footer-v2-left">
+          <a href="#" class="footer-v2-logo">
+            <img src="resources/img/logo1.png" alt="logo" />
+            <span>SPORTSHOP</span>
+          </a>
+
+          <p class="footer-v2-desc">
+            Premium footwear for every step of your journey. From athletic
+            performance to everyday comfort.
+          </p>
+
+          <div class="footer-v2-socials">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-tiktok"></i>
+          </div>
+        </div>
+
+        <!-- MENUS -->
+        <div class="footer-v2-menus">
+          <div class="footer-v2-col">
+            <h4>Shop</h4>
+            <a href="#">Running</a>
+            <a href="#">Sneakers</a>
+            <a href="#">Basketball</a>
+            <a href="#">Casual</a>
+            <a href="#">Boots</a>
+            <a href="#">Sandals</a>
+          </div>
+
+          <div class="footer-v2-col">
+            <h4>Help</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Size Guide</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Track Order</a>
+          </div>
+
+          <div class="footer-v2-col">
+            <h4>About</h4>
+            <a href="#">Our Story</a>
+            <a href="#">Sustainability</a>
+            <a href="#">Athletes</a>
+            <a href="#">Careers</a>
+            <a href="#">Store Locator</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">© 2026 Shop. All rights reserved.</div>
+
+        <div class="footer-bottom-right">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <span
+            ><img
+              class="visa"
+              src="resources/img/visa.png"
+              alt="visa"
+              loading="lazy"
+          /></span>
+          <span
+            ><img
+              class="mastercard"
+              src="resources/img/mastercard.png"
+              alt="mastercard"
+              loading="lazy"
+          /></span>
+          <span
+            ><img
+              class="amex"
+              src="resources/img/amex.png"
+              alt="amex"
+              loading="lazy"
+          /></span>
+          <span
+            ><img
+              class="apple-pay"
+              src="resources/img/apple-pay.png"
+              alt="applepay"
+              loading="lazy"
+          /></span>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="vendors/js/jquery.waypoints.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>
